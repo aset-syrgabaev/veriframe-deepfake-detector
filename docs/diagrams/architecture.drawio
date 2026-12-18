@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net" modified="2026-12-18T14:00:00.000Z" agent="diagrams.net" version="24.7.17" type="device">
+  <diagram id="veriframe-arch" name="System Architecture">
+    <mxGraphModel dx="1040" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="460" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="VeriFrame Client–Server System Architecture (Modular Monolith)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;fontFamily=Times New Roman;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="80" y="16" width="800" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Client Tier -->
+        <mxCell id="client_box" value="CLIENT (Browser)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Times New Roman;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=1.5;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="64" width="230" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="react_app" value="&lt;b&gt;React + TypeScript SPA&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Login / Register Form&lt;br&gt;• Image Upload (&lt;= 10 MB)&lt;br&gt;• Original vs. Grad-CAM View&lt;br&gt;• Personal Scan History Table" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontSize=11.5;fontFamily=Times New Roman;fillColor=#FFFFFF;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="48" y="106" width="194" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="ui_note" value="&lt;i&gt;Shows confidence % &amp; disclaimer:&lt;br&gt;screening aid only, not legal proof.&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10.5;fontFamily=Times New Roman;fillColor=#F1F5F9;strokeColor=#94A3B8;" vertex="1" parent="1">
+          <mxGeometry x="48" y="286" width="194" height="72" as="geometry"/>
+        </mxCell>
+
+        <!-- Backend Tier -->
+        <mxCell id="server_box" value="SERVER (Python 3.11 + FastAPI Monolith)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Times New Roman;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=1.8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="320" y="64" width="350" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="auth_mod" value="&lt;b&gt;Auth &amp;amp; Session Router&lt;/b&gt;&lt;br&gt;JWT Login / Register &amp;amp; Rate Limit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Times New Roman;fillColor=#FFFFFF;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="340" y="106" width="148" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="upload_mod" value="&lt;b&gt;Upload Guard&lt;/b&gt;&lt;br&gt;Check JPG/PNG/WebP,&lt;br&gt;Size &lt;= 10 MB &amp;amp; PIL Decode" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Times New Roman;fillColor=#FFFFFF;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="502" y="106" width="148" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ml_mod" value="&lt;b&gt;PyTorch Detector Service&lt;/b&gt;&lt;br&gt;ResNet-50 Baseline vs.&lt;br&gt;Blur+JPEG EfficientNet-B0" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Times New Roman;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="340" y="198" width="148" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="xai_mod" value="&lt;b&gt;Grad-CAM Explainer&lt;/b&gt;&lt;br&gt;Builds Heatmap Overlay PNG&lt;br&gt;for Result Card" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Times New Roman;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="502" y="198" width="148" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="cleanup_box" value="&lt;b&gt;Temporary Image Cleanup:&lt;/b&gt; Uploaded raw image bytes are deleted immediately after inference (~0 s retention)." style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Times New Roman;fillColor=#FEF2F2;strokeColor=#B91C1C;" vertex="1" parent="1">
+          <mxGeometry x="340" y="302" width="310" height="56" as="geometry"/>
+        </mxCell>
+
+        <!-- Data & DevOps Tier -->
+        <mxCell id="db_box" value="&lt;b&gt;PostgreSQL 16&lt;/b&gt;&lt;br&gt;&lt;br&gt;• User Accounts (hashed)&lt;br&gt;• Scan Log: file name, label,&lt;br&gt;confidence %, model, date&lt;br&gt;&lt;i&gt;(No raw uploaded photos stored)&lt;/i&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fontSize=11;fontFamily=Times New Roman;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="730" y="64" width="200" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="devops_box" value="&lt;b&gt;Docker Compose &amp;amp; CI&lt;/b&gt;&lt;br&gt;• 3 containers: web, api, db&lt;br&gt;• GitHub Actions: pytest + lint&lt;br&gt;• Free CPU local/demo run" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontSize=11;fontFamily=Times New Roman;fillColor=#F1F5F9;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="730" y="276" width="200" height="118" as="geometry"/>
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="e1" value="HTTPS JSON&#xa;(POST /scan)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;startArrow=classic;fontSize=10.5;fontFamily=Times New Roman;strokeColor=#1E293B;strokeWidth=1.4;" edge="1" parent="1" source="client_box" target="server_box">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="SQL&#xa;(Metadata)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;startArrow=classic;fontSize=10.5;fontFamily=Times New Roman;strokeColor=#1E293B;strokeWidth=1.4;" edge="1" parent="1" source="server_box" target="db_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="159"/>
+              <mxPoint x="700" y="159"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#475569;" edge="1" parent="1" source="upload_mod" target="ml_mod">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#475569;" edge="1" parent="1" source="ml_mod" target="xai_mod">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="foot" value="Why Modular Monolith: One deployable codebase is easier to debug, test, and run on two students' laptops than distributed microservices." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=10.5;fontStyle=2;fontFamily=Times New Roman;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="40" y="410" width="880" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
