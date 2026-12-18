@@ -1,21 +1,24 @@
-# AI Use and Source Verification Log
+# AI Use Log — VeriFrame (`Detecting AI-Generated Deepfake Images`)
 
-- **Project:** Detecting AI-Generated Deepfake Images (VeriFrame)
-- **Course:** Astana IT University (AITU) — CP 2026 Capstone Project (6B06102 Software Engineering, 5 ECTS / 150 hrs per student)
-- **Course Instructor:** Dr. Gulnaz Zunimova (g.zunimova@astanait.edu.kz) — Comprehensive Examination track
-- **Team (50% / 50% Equal Split):** Aset Syrgabaev (`SE-2423`, 50%) & Arlan Kadyr (`SE-2423`, 50%)
+- **Course:** Capstone Project (`SE-2423`, Astana IT University)
+- **Instructor:** Gulnaz Zunimova
+- **Team:** Aset Syrgabaev (50%), Arlan Kadyr (50%)
+- **Repository:** https://github.com/aset-syrgabaev/veriframe-deepfake-detector
+- **Task Board:** https://github.com/users/aset-syrgabaev/projects/1
 
-## Verification & Integrity Rules
+---
 
-- All external DOIs, URLs, specification versions, and published benchmark metrics are live-verified from primary pages before inclusion.
-- Undisclosed or paywall/bot-gated vendor metrics (e.g., undisclosed internal benchmark accuracies, gated PDF statistics, or Entrust Cloudflare-gated pages) are explicitly recorded as `unknown` or `gated`.
-- **Zero fabricated experimental results:** 0% pre-existing models, datasets, or experimental metrics are claimed prior to Week 1–2 execution.
+## 1. Recorded Prompts & How AI Output Was Used
 
-## Log Entries (Week 1–2)
+| Date | Tool Used | Summary of Prompt / Task | Affected Parts | Human Review & Verification |
+|---|---|---|---|---|
+| Dec 2026 | AI Writing & Coding Assistant | Help organize Project Charter and PA1 headings cleanly according to the Moodle rubric (`10 + 15 + 5` pts) and improve English clarity. | Section structure and grammar across Project Charter & PA1 report. | Both authors edited the prose into plain engineering language and removed overly complex or unnecessary scope items (`ONNX`, gated datasets) so the 10-week plan stays realistic. |
+| Dec 2026 | AI Research Assistant | Summarize abstracts and key numbers from the 5 selected works (`Wang et al. 2020`, `Ojha et al. 2023`, `GenImage 2023`, `FaceForensics++ 2019`, `Reality Defender / Hive / C2PA`). | Related Work comparison criteria (`C1–C5`) and reference list. | Checked every paper URL, DOI, table figure (`GenImage Table 2`), and vendor pricing/rate limit against the primary pages; private SaaS internals remain marked `unknown`. |
+| Dec 2026 | Manual Diagramming Tools (Non-AI) | Built report visuals directly in **Datawrapper** (`Fig. 1`) and **diagrams.net** (`Fig. 2–4`) and stored `.drawio` files in `docs/diagrams/`. | Figures 1–4 in PA1 and Project Charter. | Created, verified, and exported directly by the team on live web platforms without AI-generated chart artwork. |
 
-| ID | Date | Owner(s) | Activity & AI Assistance Scope | Verification / Outcome |
-| :--- | :--- | :--- | :--- | :--- |
-| **AI-01** | 2026-12 | Aset Syrgabaev & Arlan Kadyr (50/50) | Capstone scope definition, greenfield prior-work audit, and 50/50 equal role split framing (ML/Forensics vs. Backend/Frontend/DevSecOps). | Reviewed and approved by both team members; reflected in `README.md` and PA1 charter. |
-| **AI-02** | 2026-12 | Aset Syrgabaev & Arlan Kadyr (50/50) | Live primary-source browser verification of literature, standards, vendor APIs, and fraud reports: Wang et al. (CVPR 2020), Ojha et al. (arXiv:2302.10174), GenImage (arXiv:2306.08571), FaceForensics++ (arXiv:1901.08971), CIFAKE (arXiv:2303.14126; IEEE DOI gated), C2PA v2.5 spec, Reality Defender RealAPI/docs, Hive AI docs, Regula Deepfake Trends 2024, Sumsub 2025 Fraud Report, Biometric Update / Entrust summary (Entrust direct 403), and FinCEN `FIN-2024-Alert004`. | All URLs, HTTP statuses, exact titles, dataset scales, and figures recorded verbatim; gated/404 links documented accurately. |
-| **AI-03** | 2026-12 | Aset Syrgabaev & Arlan Kadyr (50/50) | Architecture & stack trade-off analysis referencing Richards & Ford (Ch. 2, 4–5, 18) for Client–Server Modular Monolith (`React + TypeScript` SPA, `FastAPI` + `DetectorAdapter`, `ONNX Runtime/PyTorch`, `PostgreSQL`), plus governance alignment to the Comprehensive Examination track. | Confirmed zero raw-image retention policy and modular `DetectorAdapter` boundary; no external thesis supervisor assumed. |
-| **AI-04** | 2026-12 | Aset Syrgabaev & Arlan Kadyr (50/50) | Project Charter & PA1 formatting, citation cross-checking, and consistency verification against live repository artifacts. | Verified all citations and task IDs (`T-01`–`T-10`) match GitHub issues and `README.md`. |
+---
+
+## 2. Integrity Rules Checked Before Submission
+1. **No fabricated benchmark results:** Model training (`ResNet-50` baseline vs. `Blur+JPEG EfficientNet-B0`) starts in Weeks 4–6; no future accuracy metrics are claimed in PA1.
+2. **All private commercial internals marked `unknown`:** Closed vendor training datasets, calibration metrics, and compressed error decay are never guessed.
+3. **Equal team authorship:** Both team members reviewed every section, live link, and GitHub issue (`#1–#10`) before submitting.
