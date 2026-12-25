@@ -21,9 +21,33 @@ VeriFrame is a self-hostable client–server web application for screening stati
 ---
 
 ## Planned Diagrams (`docs/diagrams/`)
-- [architecture.drawio](docs/diagrams/architecture.drawio) — System Architecture Diagram
-- [ui_mockup.drawio](docs/diagrams/ui_mockup.drawio) — Early Web App Wireframe
-- [schedule.drawio](docs/diagrams/schedule.drawio) — 10-Week Implementation Schedule
+- [architecture.drawio](docs/diagrams/architecture.drawio) — System Architecture Diagram (PA1)
+- [ui_mockup.drawio](docs/diagrams/ui_mockup.drawio) — Early Web App Wireframe (PA1)
+- [schedule.drawio](docs/diagrams/schedule.drawio) — 10-Week Implementation Schedule (PA1)
+- [c4_context_container.svg](docs/diagrams/c4_context_container.svg) — C4 Level 1 & 2 Context/Container Diagram (PA2)
+- [sequence_data_er.svg](docs/diagrams/sequence_data_er.svg) — Scan Sequence & Metadata-Only PostgreSQL ER Schema (PA2)
+
+---
+
+## PA2 Proof of Concept & Thin End-to-End Setup (`backend/`, `scripts/`, `tests/`)
+1. Create and activate virtual environment:
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate   # Windows
+   pip install -r requirements.txt
+   ```
+2. Run automated test suite (`14` unit, boundary, PoC, and API E2E tests):
+   ```bash
+   pytest -v
+   ```
+3. Run CPU latency & zero-retention PoC benchmark:
+   ```bash
+   python scripts/poc_benchmark.py
+   ```
+4. Start the thin FastAPI server:
+   ```bash
+   uvicorn backend.app:app --reload
+   ```
 
 ---
 
