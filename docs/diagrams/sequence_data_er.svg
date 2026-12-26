@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="400" fill="#ffffff"/>
+  <text x="480" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">VeriFrame — Critical Scan Flow (Sequence) &amp; Metadata-Only ER Schema</text>
+
+  <!-- Left: Sequence -->
+  <rect x="20" y="45" width="560" height="335" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="300" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">End-to-End Scan Sequence (POST /api/v1/scan)</text>
+
+  <!-- Lifelines -->
+  <rect x="40" y="80" width="90" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="85" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">React UI</text>
+  <rect x="165" y="80" width="100" height="28" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="215" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">FastAPI Guard</text>
+  <rect x="300" y="80" width="120" height="28" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="360" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">PyTorch+GradCAM</text>
+  <rect x="455" y="80" width="105" height="28" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="507" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">PostgreSQL 16</text>
+
+  <line x1="85" y1="108" x2="85" y2="360" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <line x1="215" y1="108" x2="215" y2="360" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <line x1="360" y1="108" x2="360" y2="360" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <line x1="507" y1="108" x2="507" y2="360" stroke="#94a3b8" stroke-dasharray="4,3"/>
+
+  <defs>
+    <marker id="seq" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <line x1="85" y1="132" x2="210" y2="132" stroke="#1e293b" stroke-width="1.5" marker-end="url(#seq)"/>
+  <text x="148" y="126" text-anchor="middle" font-size="9.5" fill="#1e293b">1. Upload + Bearer JWT</text>
+
+  <rect x="195" y="144" width="140" height="26" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="265" y="160" text-anchor="middle" font-size="9" font-weight="600" fill="#991b1b">2. Check MIME, &lt;=10MB, PIL (4xx)</text>
+
+  <line x1="215" y1="190" x2="355" y2="190" stroke="#1e293b" stroke-width="1.5" marker-end="url(#seq)"/>
+  <text x="285" y="184" text-anchor="middle" font-size="9.5" fill="#1e293b">3. Validated RGB Tensor</text>
+
+  <rect x="292" y="202" width="136" height="32" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="360" y="216" text-anchor="middle" font-size="9" font-weight="600" fill="#0369a1">4. EfficientNet-B0 + Grad-CAM</text>
+  <text x="360" y="229" text-anchor="middle" font-size="8.5" fill="#0369a1">(CPU &lt;= 2.0s)</text>
+
+  <line x1="360" y1="252" x2="220" y2="252" stroke="#1e293b" stroke-width="1.5" marker-end="url(#seq)"/>
+  <text x="290" y="246" text-anchor="middle" font-size="9.5" fill="#1e293b">5. Verdict, Conf %, PNG Overlay</text>
+
+  <rect x="155" y="264" width="120" height="24" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="215" y="280" text-anchor="middle" font-size="9" font-weight="600" fill="#166534">6. Delete Temp File (0 bytes)</text>
+
+  <line x1="215" y1="306" x2="502" y2="306" stroke="#1e293b" stroke-width="1.5" marker-end="url(#seq)"/>
+  <text x="360" y="300" text-anchor="middle" font-size="9.5" fill="#1e293b">7. INSERT metadata row (filename, verdict, conf, ts)</text>
+
+  <line x1="215" y1="336" x2="90" y2="336" stroke="#1e293b" stroke-width="1.5" marker-end="url(#seq)"/>
+  <text x="152" y="330" text-anchor="middle" font-size="9.5" fill="#1e293b">8. JSON Response + Disclaimer</text>
+
+  <!-- Right: ER Schema -->
+  <rect x="600" y="45" width="340" height="335" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="770" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">PostgreSQL 16 ER Schema (No Raw Images)</text>
+
+  <!-- Table: users -->
+  <rect x="625" y="85" width="290" height="105" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="625" y="85" width="290" height="24" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="770" y="101" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">users</text>
+  <text x="637" y="125" font-size="10" fill="#1e293b">PK  id : UUID</text>
+  <text x="637" y="143" font-size="10" fill="#1e293b">UQ  email : VARCHAR(255) NOT NULL</text>
+  <text x="637" y="161" font-size="10" fill="#1e293b">    password_hash : TEXT NOT NULL</text>
+  <text x="637" y="179" font-size="10" fill="#1e293b">    created_at : TIMESTAMPTZ</text>
+
+  <!-- Relationship -->
+  <line x1="770" y1="190" x2="770" y2="225" stroke="#b45309" stroke-width="2"/>
+  <text x="782" y="212" font-size="10" font-weight="700" fill="#78350f">1 : N</text>
+
+  <!-- Table: scan_logs -->
+  <rect x="625" y="225" width="290" height="140" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="625" y="225" width="290" height="24" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="770" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">scan_logs</text>
+  <text x="637" y="264" font-size="10" fill="#1e293b">PK  id : UUID</text>
+  <text x="637" y="280" font-size="10" fill="#1e293b">FK  user_id : UUID -&gt; users.id</text>
+  <text x="637" y="296" font-size="10" fill="#1e293b">    filename : VARCHAR(255)</text>
+  <text x="637" y="312" font-size="10" fill="#1e293b">    verdict : VARCHAR(32)  | confidence : FLOAT</text>
+  <text x="637" y="328" font-size="10" fill="#1e293b">    inference_ms : FLOAT   | model_ver : VARCHAR(64)</text>
+  <text x="637" y="344" font-size="10" fill="#1e293b">    scanned_at : TIMESTAMPTZ</text>
+  <text x="637" y="359" font-size="9" font-weight="700" fill="#b91c1c">*No image BLOB or file path persisted</text>
+</svg>
