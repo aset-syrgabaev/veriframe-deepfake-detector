@@ -1,0 +1,39 @@
+<mxfile host="app.diagrams.net" modified="2026-12-26T03:00:00.000Z" agent="VeriFrame PA2" version="24.7.17">
+  <diagram id="sequence-data-er" name="Scan Sequence and ER Schema">
+    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="VeriFrame — Critical Scan Flow &amp; Metadata-Only PostgreSQL ER Schema" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="160" y="20" width="660" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="1. Upload + Bearer JWT (React UI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="240" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="2. Check MIME, &lt;=10 MB, Pillow verify (4xx)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="140" width="240" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="3. EfficientNet-B0 + Grad-CAM (CPU &lt;= 2.0s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="200" width="240" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="4. Delete Temp File (0 bytes retained)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="260" width="240" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5" value="5. INSERT metadata row &amp; return JSON + Disclaimer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="320" width="240" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_tbl" value="users&#xa;PK id : UUID&#xa;UQ email : VARCHAR(255)&#xa;password_hash : TEXT&#xa;created_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b45309;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="280" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_tbl" value="scan_logs (No Raw Images)&#xa;PK id : UUID&#xa;FK user_id : UUID -&gt; users.id&#xa;filename : VARCHAR(255)&#xa;verdict : VARCHAR(32) | confidence : FLOAT&#xa;inference_ms : FLOAT | scanned_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b45309;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="230" width="280" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;" edge="1" parent="1" source="s2" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;" edge="1" parent="1" source="s3" target="s4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;" edge="1" parent="1" source="s4" target="s5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="er1" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;" edge="1" parent="1" source="u_tbl" target="l_tbl"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
