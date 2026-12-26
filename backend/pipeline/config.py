@@ -2,10 +2,10 @@
 
 import os
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://veriframe:veriframe@localhost:5432/veriframe")
-RABBITMQ_URL = os.getenv("RABBITMQ_URL", "amqp://guest:guest@localhost:5672/%2F")
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
-S3_ENDPOINT = os.getenv("S3_ENDPOINT", "localhost:9000")
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://veriframe:veriframe@127.0.0.1:5432/veriframe")
+RABBITMQ_URL = os.getenv("RABBITMQ_URL", "amqp://guest:guest@127.0.0.1:5672/%2F")
+REDIS_URL = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+S3_ENDPOINT = os.getenv("S3_ENDPOINT", "127.0.0.1:9000")
 S3_ACCESS_KEY = os.getenv("S3_ACCESS_KEY", "minioadmin")
 S3_SECRET_KEY = os.getenv("S3_SECRET_KEY", "minioadmin")
 PHOTO_BUCKET = os.getenv("PHOTO_BUCKET", "photos")
