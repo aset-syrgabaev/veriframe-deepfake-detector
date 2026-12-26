@@ -11,6 +11,7 @@ from typing import Iterator, Tuple
 from PIL import Image, UnidentifiedImageError
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB limit (SC4)
+MAX_PIXELS = 40_000_000  # decompression-bomb limit (BR-01), checked before decoding
 ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
 ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/png", "image/webp"}
 
@@ -49,6 +50,8 @@ def validate_image_bytes(
 
     try:
         with Image.open(io.BytesIO(raw_bytes)) as img:
+            if img.width * img.height > MAX_PIXELS:
+                raise UploadValidationError("Image exceeds 40 megapixels.", status_code=413)
             img.verify()
         with Image.open(io.BytesIO(raw_bytes)) as img:
             fmt = (img.format or "").upper()
@@ -61,6 +64,8 @@ def validate_image_bytes(
             return rgb_image, fmt
     except UploadValidationError:
         raise
+    except Image.DecompressionBombError as exc:
+        raise UploadValidationError("Image exceeds 40 megapixels.", status_code=413) from exc
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         raise UploadValidationError(
             f"Corrupted or unreadable image file: {exc}", status_code=400

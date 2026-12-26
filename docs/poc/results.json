@@ -1,0 +1,126 @@
+{
+  "machine": {
+    "cpus": 2,
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "sync_baseline": {
+    "unloaded": {
+      "n": 30,
+      "mean_s": 0.142,
+      "p95_s": 0.152,
+      "max_s": 0.154
+    },
+    "burst": {
+      "n": 20,
+      "repeats": 3,
+      "health_p95_ms": 2.4,
+      "health_max_ms": 2836.1,
+      "health_samples": 138,
+      "accept_p95_s": 2.631,
+      "result_p95_s": 2.631,
+      "batch_median_s": 2.74,
+      "scans_per_s": 7.3
+    }
+  },
+  "cache": {
+    "http": 200,
+    "from_cache": true,
+    "ms": 20.3
+  },
+  "async_1w_2t_poll50ms": {
+    "unloaded": {
+      "n": 30,
+      "mean_s": 0.209,
+      "p95_s": 0.232,
+      "max_s": 0.24
+    },
+    "burst": {
+      "n": 20,
+      "repeats": 3,
+      "health_p95_ms": 28.6,
+      "health_max_ms": 122.1,
+      "health_samples": 1076,
+      "accept_p95_s": 0.37,
+      "result_p95_s": 11.38,
+      "batch_median_s": 9.53,
+      "scans_per_s": 2.1
+    }
+  },
+  "async_1w_2t_poll500ms": {
+    "unloaded": {
+      "n": 30,
+      "mean_s": 0.207,
+      "p95_s": 0.23,
+      "max_s": 0.233
+    },
+    "burst": {
+      "n": 20,
+      "repeats": 3,
+      "health_p95_ms": 10.9,
+      "health_max_ms": 155.2,
+      "health_samples": 556,
+      "accept_p95_s": 0.347,
+      "result_p95_s": 3.541,
+      "batch_median_s": 3.56,
+      "scans_per_s": 5.62
+    }
+  },
+  "async_1w_1t_poll500ms": {
+    "unloaded": {
+      "n": 30,
+      "mean_s": 0.218,
+      "p95_s": 0.269,
+      "max_s": 0.27
+    },
+    "burst": {
+      "n": 20,
+      "repeats": 3,
+      "health_p95_ms": 8.7,
+      "health_max_ms": 126.9,
+      "health_samples": 655,
+      "accept_p95_s": 0.349,
+      "result_p95_s": 4.087,
+      "batch_median_s": 4.13,
+      "scans_per_s": 4.85
+    }
+  },
+  "async_2w_1t_poll500ms": {
+    "unloaded": {
+      "n": 30,
+      "mean_s": 0.209,
+      "p95_s": 0.212,
+      "max_s": 0.264
+    },
+    "burst": {
+      "n": 20,
+      "repeats": 3,
+      "health_p95_ms": 12.9,
+      "health_max_ms": 170.2,
+      "health_samples": 430,
+      "accept_p95_s": 0.398,
+      "result_p95_s": 2.566,
+      "batch_median_s": 2.59,
+      "scans_per_s": 7.73
+    }
+  },
+  "worker_kill": {
+    "runs": 5,
+    "submitted": 100,
+    "in_progress_at_kill": 5,
+    "done_at_kill": 15,
+    "finished": 100,
+    "results": 100,
+    "scans_with_result": 100,
+    "retried": 5
+  },
+  "photos_left": 0,
+  "criteria": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true
+  }
+}
