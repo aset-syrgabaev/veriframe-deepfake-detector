@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="440" fill="#ffffff"/>
+  <text x="480" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">VeriFrame — C4 Level 1 &amp; 2: System Context &amp; Container Architecture</text>
+
+  <!-- Actors -->
+  <rect x="25" y="95" width="165" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="107" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Primary User</text>
+  <text x="107" y="140" text-anchor="middle" font-size="11" fill="#334155">Fact-Checker / Moderator</text>
+  <text x="107" y="158" text-anchor="middle" font-size="10" fill="#64748b">Uploads JPG/PNG/WebP</text>
+  <text x="107" y="172" text-anchor="middle" font-size="10" fill="#64748b">Inspects Grad-CAM</text>
+
+  <rect x="25" y="230" width="165" height="80" rx="10" fill="#f8fafc" stroke="#475369" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="107" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Secondary User</text>
+  <text x="107" y="274" text-anchor="middle" font-size="11" fill="#334155">Privacy Reviewer</text>
+  <text x="107" y="292" text-anchor="middle" font-size="10" fill="#64748b">Self-hosted $0 local scan</text>
+
+  <!-- System Boundary -->
+  <rect x="235" y="52" width="700" height="360" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2" stroke-dasharray="7,4"/>
+  <text x="252" y="74" font-size="12" font-weight="700" fill="#0f172a">VeriFrame Docker Compose Boundary (Local CPU / $0 Cloud)</text>
+
+  <!-- Web Container -->
+  <rect x="260" y="110" width="180" height="145" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="350" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Web SPA Container</text>
+  <text x="350" y="148" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">[React 18 + TypeScript]</text>
+  <text x="272" y="172" font-size="10" fill="#1e293b">• JWT Login / Register</text>
+  <text x="272" y="190" font-size="10" fill="#1e293b">• Upload Dropzone (&lt;=10 MB)</text>
+  <text x="272" y="208" font-size="10" fill="#1e293b">• Original vs Grad-CAM View</text>
+  <text x="272" y="226" font-size="10" fill="#1e293b">• Personal Scan History</text>
+  <text x="272" y="244" font-size="9.5" fill="#475569">• Probabilistic disclaimer</text>
+
+  <!-- API Container -->
+  <rect x="490" y="95" width="225" height="225" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="602" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">API &amp; ML Monolith</text>
+  <text x="602" y="133" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">[Python 3.11 + FastAPI]</text>
+  <rect x="504" y="146" width="197" height="34" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="602" y="161" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">Auth &amp; Session Router</text>
+  <text x="602" y="174" text-anchor="middle" font-size="9" fill="#334155">JWT Bearer Auth + Rate Limit</text>
+
+  <rect x="504" y="188" width="197" height="38" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="602" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">Upload Guard &amp; Zero-Retention</text>
+  <text x="602" y="218" text-anchor="middle" font-size="9" fill="#334155">MIME + Pillow Verify + Temp Purge</text>
+
+  <rect x="504" y="234" width="197" height="40" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="602" y="250" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">PyTorch Detector + Grad-CAM</text>
+  <text x="602" y="264" text-anchor="middle" font-size="9" fill="#334155">EfficientNet-B0 (Blur+JPEG) CPU</text>
+
+  <text x="602" y="302" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534">0 Raw Image Bytes Retained</text>
+
+  <!-- DB Container -->
+  <rect x="755" y="120" width="160" height="145" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="835" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Database</text>
+  <text x="835" y="160" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">[PostgreSQL 16]</text>
+  <text x="767" y="185" font-size="10" fill="#1e293b">• users (hashed pw)</text>
+  <text x="767" y="203" font-size="10" fill="#1e293b">• scan_logs (metadata):</text>
+  <text x="775" y="219" font-size="9.5" fill="#475569">filename, verdict,</text>
+  <text x="775" y="233" font-size="9.5" fill="#475569">confidence, model_ver,</text>
+  <text x="775" y="247" font-size="9.5" fill="#475569">scanned_at (NO pixels)</text>
+
+  <!-- Offline Training Box -->
+  <rect x="260" y="335" width="455" height="58" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="487" y="357" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Offline Training &amp; CI Pipeline (Colab/Kaggle GPU + GitHub Actions)</text>
+  <text x="487" y="376" text-anchor="middle" font-size="10" fill="#475569">CIFAKE + GenImage Subset -&gt; ResNet-50 Baseline vs EfficientNet-B0 Weights (.pt) + pytest CI</text>
+
+  <!-- Arrows -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <line x1="190" y1="145" x2="255" y2="165" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="190" y1="265" x2="255" y2="215" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="440" y1="182" x2="485" y2="182" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="462" y="175" text-anchor="middle" font-size="9" fill="#334155">REST/JSON</text>
+  <line x1="715" y1="192" x2="750" y2="192" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="732" y="185" text-anchor="middle" font-size="9" fill="#334155">SQL</text>
+  <line x1="602" y1="335" x2="602" y2="323" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>
