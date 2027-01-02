@@ -24,30 +24,32 @@ VeriFrame is a self-hostable client–server web application for screening stati
 - [architecture.drawio](docs/diagrams/architecture.drawio) — System Architecture Diagram (PA1)
 - [ui_mockup.drawio](docs/diagrams/ui_mockup.drawio) — Early Web App Wireframe (PA1)
 - [schedule.drawio](docs/diagrams/schedule.drawio) — 10-Week Implementation Schedule (PA1)
-- [c4_context_container.svg](docs/diagrams/c4_context_container.svg) — C4 Level 1 & 2 Context/Container Diagram (PA2)
-- [sequence_data_er.svg](docs/diagrams/sequence_data_er.svg) — Scan Sequence & Metadata-Only PostgreSQL ER Schema (PA2)
+- [docs/diagrams/pa2/](docs/diagrams/pa2/) — current PA2 diagrams (context, containers, scan sequence, data model, schedule)
+- Superseded monolith version: [c4_context_container.svg](docs/diagrams/c4_context_container.svg) — C4 Level 1 & 2 Context/Container Diagram (PA2)
+- Superseded: [sequence_data_er.svg](docs/diagrams/sequence_data_er.svg) — Scan Sequence & Metadata-Only PostgreSQL ER Schema (PA2)
 
 ---
 
-## PA2 Proof of Concept & Thin End-to-End Setup (`backend/`, `scripts/`, `tests/`)
-1. Create and activate virtual environment:
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate   # Windows
-   pip install -r requirements.txt
-   ```
-2. Run automated test suite (`14` unit, boundary, PoC, and API E2E tests):
-   ```bash
-   pytest -v
-   ```
-3. Run CPU latency & zero-retention PoC benchmark:
-   ```bash
-   python scripts/poc_benchmark.py
-   ```
-4. Start the thin FastAPI server:
-   ```bash
-   uvicorn backend.app:app --reload
-   ```
+## PA2 Proof of Concept: asynchronous scan pipeline
+Scans run in the background: API -> RabbitMQ -> AI detector worker. Plan: `docs/poc/PLAN.md`, results: `docs/poc/results.json`.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate              # Windows; Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+docker compose up -d                 # PostgreSQL, RabbitMQ, Redis, MinIO (ports on 127.0.0.1 only)
+pytest -v                            # 27 tests; pipeline tests are skipped if the services are down
+python scripts/poc_pipeline.py       # 3 to 5 minutes, rewrites docs/poc/results.json
+```
+
+Run the application by hand (two terminals, set `JWT_SECRET` to 32+ characters in the first):
+```bash
+uvicorn backend.pipeline.api:app     # API docs: http://127.0.0.1:8000/docs
+python -m backend.pipeline.worker    # AI detector
+```
+
+The model has random weights until PB-04 and PB-06 are done, so verdicts are meaningless for now.
+`backend/app.py` and `scripts/poc_benchmark.py` are the earlier synchronous version, kept as the PoC baseline.
 
 ---
 
